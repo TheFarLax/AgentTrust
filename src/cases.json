@@ -1,0 +1,104 @@
+[
+  {
+    "id": "named-schema",
+    "label": "MCP SDK output schemas",
+    "note": "Merged bot-authored fix for named schema handling.",
+    "repo": "modelcontextprotocol/typescript-sdk",
+    "issue": 3032,
+    "pr": 3081,
+    "commit": "7e6133c7e468ef879af54ea72296b84fb71237ea",
+    "args": [
+      "modelcontextprotocol/typescript-sdk",
+      3032,
+      3081,
+      "7e6133c7e468ef879af54ea72296b84fb71237ea",
+      "224e2a66f9bd302b52d5fc53e92969b3861a93ac701cfe5ac1bc787e9a462cf8"
+    ],
+    "key": "0e5a6b039357712245261e386337094c5305b1a7d4f9ce074414415f623c9287"
+  },
+  {
+    "id": "migration-guide",
+    "label": "MCP v2 migration guide",
+    "note": "One documentation change with multiple possible resolutions in the issue.",
+    "repo": "modelcontextprotocol/typescript-sdk",
+    "issue": 2977,
+    "pr": 3086,
+    "commit": "b69c4d1140198553527185a937af6de4b81ed59d",
+    "args": [
+      "modelcontextprotocol/typescript-sdk",
+      2977,
+      3086,
+      "b69c4d1140198553527185a937af6de4b81ed59d",
+      "b6d760654ae02ca1ca4bc3c0ca1a701e69ee4b0a3d3eb54bc1b8240aaa8944fc"
+    ],
+    "key": "044a17c5b605ef0ee41ceabdb63002e474c5509180a57641b16a8e395471e63f"
+  },
+  {
+    "id": "ruff-docs",
+    "label": "Ruff hashability docs",
+    "note": "Merged fork PR with a narrow documentation requirement.",
+    "repo": "astral-sh/ruff",
+    "issue": 18821,
+    "pr": 31264,
+    "commit": "a22649f0c04a0495760dbee53eb40f2150286aac",
+    "args": [
+      "astral-sh/ruff",
+      18821,
+      31264,
+      "a22649f0c04a0495760dbee53eb40f2150286aac",
+      "6e53907dcd492af1880d4236df36759829dc43a3ac13be747898fa4961ee23d0"
+    ],
+    "key": "8183b70213ecb3b75e53529aa1043f94bca4d656a8ab4e35a503cac741acffd6"
+  },
+  {
+    "id": "ruff-reload",
+    "label": "Ruff config reload",
+    "note": "Unmerged candidate with failed CI and a large changed file.",
+    "repo": "astral-sh/ruff",
+    "issue": 19889,
+    "pr": 31302,
+    "commit": "397275700407a461c555a4b4fe48e5c8abb20a53",
+    "args": [
+      "astral-sh/ruff",
+      19889,
+      31302,
+      "397275700407a461c555a4b4fe48e5c8abb20a53",
+      "d6e925cd3303c0e247f0ed88ba9e636ab6bee00d9fc5349cc544d1eca13fc32a"
+    ],
+    "key": "d59ab7ad59e2ff89b37aa16c5b575ff372a0692fa30c0c8e28487b493395d176"
+  },
+  {
+    "id": "resource-title",
+    "label": "MCP resource titles",
+    "note": "Unmerged candidate with green exact-head CI.",
+    "repo": "modelcontextprotocol/typescript-sdk",
+    "issue": 3103,
+    "pr": 3119,
+    "commit": "8d6ef03a81dcd60281a9663944ed89f9cd2e1281",
+    "args": [
+      "modelcontextprotocol/typescript-sdk",
+      3103,
+      3119,
+      "8d6ef03a81dcd60281a9663944ed89f9cd2e1281",
+      "c331408324c8d25abb1e73e22ce329251d7a59068199025bb08aa123ff957a2c"
+    ],
+    "key": "2d0c32f011c2852751d4ccabed63e4864a1a0223d0009f7abf5f4eef89d96ca8"
+  },
+  {
+    "id": "unlinked",
+    "label": "Unrelated source change",
+    "note": "Deliberately unmatched real public issue and PR for a link-control case.",
+    "repo": "modelcontextprotocol/typescript-sdk",
+    "issue": 2977,
+    "pr": 3081,
+    "commit": "7e6133c7e468ef879af54ea72296b84fb71237ea",
+    "args": [
+      "modelcontextprotocol/typescript-sdk",
+      2977,
+      3081,
+      "7e6133c7e468ef879af54ea72296b84fb71237ea",
+      "b6d760654ae02ca1ca4bc3c0ca1a701e69ee4b0a3d3eb54bc1b8240aaa8944fc"
+    ],
+    "key": "aa866fff5b5bdf71abd16deef85cc7e09d378ee521ad5cf5a0d68124cd3a9814"
+  }
+]
