@@ -6,4 +6,3 @@ execFileSync('git', ['archive', '--format=zip', '--prefix=AgentTrust/', '--outpu
 copyFileSync('PORTAL.md', 'dist/PORTAL.md')
 copyFileSync('docs/MCP.md', 'dist/MCP.md')
 copyFileSync('docs/VALIDATION.md', 'dist/VALIDATION.md')
-execFileSync('npm', ['pack', '--ignore-scripts', '--pack-destination', 'dist'], { stdio: 'inherit' })

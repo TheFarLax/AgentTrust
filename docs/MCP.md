@@ -47,7 +47,7 @@ To exercise a new real assessment using a read-write test profile, use a dedicat
 
 ## Install the distribution package
 
-Download [agenttrust-1.1.0.tgz](https://thefarlax.github.io/AgentTrust/agenttrust-1.1.0.tgz) or run `npm pack` from the source checkout. Configure your MCP client with this command and a local package path.
+Clone the public repository and run `npm pack` from the source checkout to produce `agenttrust-1.1.0.tgz`. Configure your MCP client with this command and a local package path.
 
 ~~~json
 {

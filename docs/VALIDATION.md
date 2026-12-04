@@ -35,3 +35,5 @@ An earlier pre-release deployment exposed inconsistent GitHub fetches and overly
 The current registry finalized an acceptance for Ruff's docs change and withheld acceptance for the real MCP SDK PR #3081, despite its green exact-head checks. The coverage report records that the original requirement exceeded the bounded interpretation window. The unrelated-candidate control also finalized without acceptance. One linked SDK trial remained undetermined. The connector does not impose production readiness, regression-free behavior or GitHub policy automatically.
 
 The current release independently rechecks contract bytes and finalized application receipts. The older examples above are preserved under the previous registry. [Reproduce the current cases](../PORTAL.md) · [Current and legacy manifests](../verification/studionet.json)
+
+The acceptance Action runner was also exercised against the two real finalized SDK and Ruff reports. A local mock received GitHub's status writes for the pinned SHA. It saw `failure` for the green-CI SDK case and `success` for Ruff. No third-party repository settings or commit statuses were changed for this test.

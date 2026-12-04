@@ -331,7 +331,7 @@ function history(data) {
 function mcp() {
   return `<div class="title-block"><div class="overline">MODEL CONTEXT PROTOCOL</div><h1>Connect your coding workflow.</h1><p>Give an MCP client access to the public acceptance workflow through a local stdio server.</p></div>
   <div class="mcp-grid"><section class="panel form"><h2>Client configuration</h2><p>Download the source, run <code>npm ci</code>, and point your MCP client to the absolute script path.</p>
-    <pre class="config">${safe(mcpConfig)}</pre><div class="inline"><button class="btn primary" data-action="copy-mcp">Copy configuration</button><a class="btn quiet" href="./MCP.md">Read MCP guide</a><a class="btn quiet" href="./agenttrust-1.1.0.tgz" download>Download MCP package</a></div></section>
+    <pre class="config">${safe(mcpConfig)}</pre><div class="inline"><button class="btn primary" data-action="copy-mcp">Copy configuration</button><a class="btn quiet" href="./MCP.md">Read MCP guide</a></div></section>
     <section class="panel form"><h2>Available tools</h2><ol class="tool-list">${['register_task', 'get_requirements', 'prepare_evidence', 'submit_assessment', 'get_status', 'get_report', 'get_acceptance_feedback', 'submit_counter_evidence'].map(tool => '<li>' + mono(tool) + '</li>').join('')}</ol>
       <p>Read-only by default. Write tools require a local, dedicated Studionet key and explicit operator confirmation.</p></section></div>`
 }

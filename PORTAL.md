@@ -24,4 +24,4 @@ Open **Coverage** on a report to inspect blockers, the original task references,
 
 - [GitHub Pages](https://thefarlax.github.io/AgentTrust/) · [GitHub repository](https://github.com/TheFarLax/AgentTrust) · [Logo](https://thefarlax.github.io/AgentTrust/mark.png)
 - [Studionet contract](https://explorer-studio.genlayer.com/address/0x279AB6066beB38f03B8804d1f177E50E98272aE8) · [Finalized deployment](https://explorer-studio.genlayer.com/tx/0x5af7d095ff7998a5c1678d8e60ab0b754868328f8654b624cbd84c02bd9821aa)
-- [GitHub Action and adoption guide](https://github.com/TheFarLax/AgentTrust/blob/main/docs/ACCEPTANCE-GATE.md) · [MCP package](https://thefarlax.github.io/AgentTrust/agenttrust-1.1.0.tgz) · [Finalized evidence manifest](https://github.com/TheFarLax/AgentTrust/blob/main/verification/studionet.json)
+- [GitHub Action and adoption guide](https://github.com/TheFarLax/AgentTrust/blob/main/docs/ACCEPTANCE-GATE.md) · [MCP installation](https://thefarlax.github.io/AgentTrust/MCP.md) · [Finalized evidence manifest](https://github.com/TheFarLax/AgentTrust/blob/main/verification/studionet.json)
