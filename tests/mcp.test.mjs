@@ -17,7 +17,7 @@ test('official MCP stdio client lists and calls real tools', { timeout: 75000 },
   t.after(async () => { await client.close(); await rm(state, { recursive: true, force: true }) })
   await client.connect(transport)
   assert.deepEqual((await client.listTools()).tools.map(tool => tool.name).sort(), [
-    'get_report', 'get_requirements', 'get_status', 'prepare_evidence', 'register_task', 'submit_assessment', 'submit_counter_evidence',
+    'get_acceptance_feedback', 'get_report', 'get_requirements', 'get_status', 'prepare_evidence', 'register_task', 'submit_assessment', 'submit_counter_evidence',
   ])
   const call = (name, args) => client.callTool({ name, arguments: args }, undefined, { timeout: 25000 })
   const invalid = await call('register_task', { issue_url: 'https://not-github.example/a/b/issues/1' })
@@ -39,6 +39,8 @@ test('official MCP stdio client lists and calls real tools', { timeout: 75000 },
   if (candidate) {
     const result = await call('get_report', { report_id: candidate.report_id })
     assert.equal(JSON.parse(result.content[0].text).id, candidate.report_id)
+    const feedback = await call('get_acceptance_feedback', { report_id: candidate.report_id })
+    assert.equal(JSON.parse(feedback.content[0].text).approval, candidate.approval)
     const status = await call('get_status', { transaction_hash: candidate.transaction_hash })
     assert.equal(JSON.parse(status.content[0].text).success, true)
   }

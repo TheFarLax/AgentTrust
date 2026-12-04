@@ -24,4 +24,8 @@
 
 ## Data boundaries
 
-GitHub links can change or become inaccessible. The report keeps bounded excerpts, a content-addressed evidence digest, immutable commit references and CI IDs. Evidence collection considers the first ten changed files, up to 4,800 characters per patch and 17,000 characters total, up to five recent completed runs in the query window, and up to 12 KB for each challenge blob. Large or absent patches are marked incomplete. The contract does not execute code or download CI artifacts. Git plus SHA-256 and on-chain evidence are sufficient for this bounded design, with no IPFS uploader or external backend service to trust.
+GitHub links can change or become inaccessible. The report keeps bounded excerpts, a content-addressed evidence digest, immutable commit references and CI IDs. Evidence collection considers the first 18 changed patches, up to 6,000 characters per patch and 24,000 characters total, up to five recent completed runs in the query window, and up to 12 KB for each challenge blob. Large or absent patches are marked incomplete. The contract does not execute code or download CI artifacts. Git plus SHA-256 and on-chain evidence are sufficient for this bounded design, with no IPFS uploader or external backend service to trust.
+
+## Acceptance gate update
+
+[Coverage, linked requirements, release modes, and the optional GitHub status integration](ACCEPTANCE-GATE.md).

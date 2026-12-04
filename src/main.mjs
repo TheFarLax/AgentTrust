@@ -2,7 +2,7 @@ import './style.css'
 import cases from './cases.json'
 import deployed from '../verification/studionet.json' with { type: 'json' }
 import { digest, links, prepare, ID } from './github.mjs'
-import { ADDRESS, HASH, DEFAULT_CONTRACT as contract, EXPLORER, connect, read, sign, transaction, verifiedReport } from './chain.mjs'
+import { ADDRESS, HASH, DEFAULT_CONTRACT as contract, EXPLORER, connect, read, sign, transaction, verifiedReport, verifiedById } from './chain.mjs'
 
 const app = document.querySelector('#app')
 const notice = document.querySelector('#notice')
@@ -47,7 +47,8 @@ const state = {
   loading: false, error: '', tab: 'requirements', fileIndex: 0, selectedLine: '', busy: false, navEpoch: 0,
   previous: [], historyError: '', latestId: '', pending: setting('pending', null), saved: setting('saved', []),
 }
-const txFor = id => deployed.receipts.find(item => item.report_id === id)
+const receipts = [...deployed.receipts, ...(deployed.legacy?.receipts || [])]
+const txFor = id => receipts.find(item => item.report_id === id)
 const explorer = () => EXPLORER + '/address/' + contract
 const external = (url, text, cls = '') => '<a class="' + cls + '" href="' + safe(url) + '" target="_blank" rel="noopener noreferrer">' + safe(text) + ' ' + icon('link') + '</a>'
 const status = value => '<span class="badge ' + safe(String(value).toLowerCase()) + '"><span></span>' + safe(labels[value] || value) + '</span>'
@@ -88,7 +89,7 @@ function render() {
           ${link('new', icon('new') + ' Assess task', 'btn primary top-new')}</div>
       </header>
       <main id="main" tabindex="-1">${pendingBanner()}${content()}</main>
-      <footer class="page-footer"><span>AgentTrust · GitHub public evidence + GenLayer</span>${contract ? external(explorer(), 'Contract explorer') : ''}</footer>
+      <footer class="page-footer"><span>AgentTrust · GitHub public evidence + GenLayer</span><a href="https://github.com/TheFarLax/AgentTrust/issues/new" target="_blank" rel="noopener noreferrer">Report an acceptance gap</a>${contract ? external(explorer(), 'Contract explorer') : ''}</footer>
     </div>`
 }
 
@@ -142,7 +143,7 @@ function samples() {
   return `<section class="sample-section">
     <div class="section-head"><div><h2>Public case library</h2><p>Inspect real GitHub issue and candidate PR pairs.</p></div></div>
     <div class="sample-grid">${cases.map(item => {
-      const finalized = deployed.receipts.find(receipt => receipt.case_key === item.key && receipt.action === 'assess')
+      const finalized = receipts.find(receipt => receipt.case_key === item.key && receipt.action === 'assess')
       const href = finalized ? itemHref(finalized.report_id) : sampleHref(item.id)
       return '<a class="sample" href="' + href + '"><span class="sample-id">' + safe(item.repo.split('/')[0]) + ' / #' + item.issue +
         '</span><b>' + safe(item.label) + '</b><small>' + safe(item.note) + '</small><span class="sample-link">' +
@@ -178,7 +179,7 @@ function registryResults() {
 
 function receiptView() {
   const record = state.detail
-  const known = deployed.receipts.find(item => item.transaction_hash === record.hash)
+  const known = receipts.find(item => item.transaction_hash === record.hash)
   return '<div class="title-block"><div class="overline">STUDIONET TRANSACTION</div><h1>Transaction receipt</h1>' +
     '<p>' + safe(record.hash) + '</p></div><section class="panel form"><div class="inline">' + status(record.status) +
     '<span>' + safe(record.execution) + '</span></div><p>' + external(record.explorer, 'View consensus in explorer') + '</p>' +
@@ -211,6 +212,7 @@ function draftEvidence(item) {
       <div class="pipeline"><div><span>ORIGINAL ISSUE</span>${external(urls.issue, '#' + item.task.number)}</div><div><span>CANDIDATE PR</span>${external(urls.pr, '#' + item.pull.number)}</div>
       <div><span>PINNED HEAD</span>${external(urls.commit, short(item.pull.head))}</div><div><span>PUBLIC CI</span><strong>${item.evidence.runs.length} runs shown</strong></div></div>
       <details><summary>Read original issue text</summary><pre>${safe(item.task.body)}</pre></details>
+      <p class="muted">Preview inventoried ${item.previewCount} of ${item.pull.changed} files. Validators check the immutable inventory during assessment.</p>
       <details><summary>Inspect changes · ${item.files.length} shown</summary>${fileRows(item.files, urls)}</details>
       ${checks(item.evidence, urls)}
       <p class="note">Submitting stores bounded public source excerpts on-chain. Validators independently fetch the pinned issue, PR and CI evidence.</p>
@@ -248,7 +250,7 @@ function report() {
     <div class="pipeline report-pipeline"><div><span>ISSUE</span>${external(urls.issue, '#' + record.issue)}</div><div><span>PULL REQUEST</span>${external(urls.pr, '#' + record.pr)}</div><div><span>PINNED HEAD</span>${external(urls.commit, short(record.commit))}</div>
       <div><span>GENLAYER</span>${external(tx?.tx_url || explorer(), 'Revision ' + data.revision)}</div></div>
     <div class="report-grid"><section class="panel report-main">
-      <div class="tabs" role="group" aria-label="Report views">${[['requirements', 'Requirements'], ['diff', 'Source diff'], ['checks', 'CI evidence'], ['history', 'History']].map(([key, title]) =>
+      <div class="tabs" role="group" aria-label="Report views">${[['requirements', 'Requirements'], ['coverage', 'Coverage'], ['diff', 'Source diff'], ['checks', 'CI evidence'], ['history', 'History']].map(([key, title]) =>
         '<button data-action="tab" data-key="' + key + '" aria-pressed="' + (state.tab === key) + '">' + title + '</button>').join('')}</div>
       ${reportTab(data, urls)}
     </section><aside class="rail">
@@ -262,6 +264,20 @@ function report() {
 
 function reportTab(data, urls) {
   const { evidence, assessment } = data
+  if (state.tab === 'coverage') {
+    const coverage = evidence.coverage
+    if (!coverage) return '<div class="tab-body"><h2>Legacy assessment</h2><p class="note">This report predates the completeness gate. Use a new assessment for acceptance decisions.</p></div>'
+    const list = values => values.map(value => '<li>' + safe(String(value).replaceAll('_', ' ')) + '</li>').join('')
+    return `<div class="tab-body"><h2>Evidence coverage</h2><p class="note">${data.approval === 'CLEAR' ? 'Acceptance gate cleared for this pinned review.' : 'Acceptance withheld for this pinned review.'}</p>
+      <p>${coverage.complete_patches} of ${coverage.changed} changed files have complete captured patches. ${evidence.task.sources.length} GitHub issue snapshots.</p>
+      ${coverage.issue_activity_after_pr ? '<p>GitHub reports issue activity after the PR opened. Archived issue versions were unavailable.</p>' : ''}
+      <h3>Blocking findings</h3><ul>${list(coverage.blockers)}</ul>
+      <h3>Referenced requirements</h3><ul>${list(evidence.task.sources.map(row => '#' + row.issue + ' · ' + row.digest).concat(coverage.gaps))}</ul>
+      <h3>Test and CI indicators</h3><ul>${list(coverage.signals.map(flag => flag.kind + ' · ' + flag.path))}</ul>
+      <p>Public CI metadata is checked at the exact head. Runtime test coverage has not been measured.</p>
+      <h3>Changed-file inventory</h3><ul>${list(coverage.manifest.map(file => file.path + (file.truncated ? ' · partial or outside the capture window' : ' · captured')))}</ul>
+      ${evidence.claims?.length ? '<h3>Unverified PR claims</h3><ul>' + list(evidence.claims) + '</ul>' : ''}</div>`
+  }
   if (state.tab === 'checks') return '<div class="tab-body"><h2>Exact-head workflows</h2><p class="muted">Run status comes from GitHub Actions. Passing tests cannot establish requirement coverage on their own.</p>' + checks(evidence.ci, urls) + '</div>'
   if (state.tab === 'diff') {
     const diff = evidence.files[state.fileIndex]
@@ -279,7 +295,7 @@ function reportTab(data, urls) {
     ${evidence.task.anchors.map(anchor => {
       const row = rowMap.get(anchor.id)
       return '<article class="criterion"><div class="criterion-head"><span class="id">' + safe(anchor.id) + '</span>' + status(row.status) + '</div><h3>' +
-        safe(anchor.text) + '</h3><p>' + safe(explanations[row.status]) + '</p>' + cites(row.refs, data) + '</article>'
+        safe(anchor.text) + '</h3>' + (anchor.source ? '<small>GitHub issue #' + anchor.source + '</small>' : '') + '<p>' + safe(explanations[row.status]) + '</p>' + cites(row.refs, data) + '</article>'
     }).join('')}
     ${assessment.scope.length ? '<article class="criterion"><h3>Potential unrelated changes</h3>' + cites(assessment.scope, data) + '</article>' : ''}
     <p class="note">This is a bounded semantic review of public evidence. Security, runtime behavior and rollout readiness require separate checks.</p>
@@ -298,7 +314,7 @@ function history(data) {
   const used = new Set(data.evidence.supplements.map(entry => entry.blob))
   const options = data.evidence.files.filter(file => file.state !== 'removed' && !used.has(file.blob))
   const isOld = state.latestId && state.latestId !== data.id
-  const mayChallenge = !isOld && data.evidence.linked && data.revision < 4 && options.length > 0
+  const mayChallenge = data.evidence.coverage?.version === 2 && !isOld && data.evidence.linked && data.revision < 4 && options.length > 0
   return `<div class="tab-body"><h2>Revision history</h2>
     <div class="revision"><b>Revision ${data.revision}</b>${status(data.verdict)}<small>${safe(data.counter_path || 'Initial assessment')}</small></div>
     ${state.previous.map(item => '<a class="revision" href="' + itemHref(item.id) + '"><b>Revision ' + item.revision + '</b>' + status(item.verdict) +
@@ -315,8 +331,8 @@ function history(data) {
 function mcp() {
   return `<div class="title-block"><div class="overline">MODEL CONTEXT PROTOCOL</div><h1>Connect your coding workflow.</h1><p>Give an MCP client access to the public acceptance workflow through a local stdio server.</p></div>
   <div class="mcp-grid"><section class="panel form"><h2>Client configuration</h2><p>Download the source, run <code>npm ci</code>, and point your MCP client to the absolute script path.</p>
-    <pre class="config">${safe(mcpConfig)}</pre><div class="inline"><button class="btn primary" data-action="copy-mcp">Copy configuration</button><a class="btn quiet" href="./MCP.md">Read MCP guide</a></div></section>
-    <section class="panel form"><h2>Available tools</h2><ol class="tool-list">${['register_task', 'get_requirements', 'prepare_evidence', 'submit_assessment', 'get_status', 'get_report', 'submit_counter_evidence'].map(tool => '<li>' + mono(tool) + '</li>').join('')}</ol>
+    <pre class="config">${safe(mcpConfig)}</pre><div class="inline"><button class="btn primary" data-action="copy-mcp">Copy configuration</button><a class="btn quiet" href="./MCP.md">Read MCP guide</a><a class="btn quiet" href="./agenttrust-1.1.0.tgz" download>Download MCP package</a></div></section>
+    <section class="panel form"><h2>Available tools</h2><ol class="tool-list">${['register_task', 'get_requirements', 'prepare_evidence', 'submit_assessment', 'get_status', 'get_report', 'get_acceptance_feedback', 'submit_counter_evidence'].map(tool => '<li>' + mono(tool) + '</li>').join('')}</ol>
       <p>Read-only by default. Write tools require a local, dedicated Studionet key and explicit operator confirmation.</p></section></div>`
 }
 
@@ -348,7 +364,7 @@ async function route() {
     render()
     try {
       const result = await transaction(key || '')
-      if (!result.address || result.address.toLowerCase() !== contract.toLowerCase()) throw new Error('This transaction targets another contract.')
+      if (!result.address || ![contract, deployed.legacy?.contract_address].some(address => address?.toLowerCase() === result.address.toLowerCase())) throw new Error('This transaction targets another contract.')
       if (epoch !== state.navEpoch) return
       state.detail = result
     } catch (error) {
@@ -363,7 +379,7 @@ async function route() {
       state.loading = true
       render()
       try {
-        const data = await verifiedReport(contract, key)
+        const data = await verifiedById(contract, key)
         if (epoch !== state.navEpoch) return
         if (!data) throw new Error('This assessment ID has no finalized report.')
         state.detail = data
@@ -463,10 +479,11 @@ async function historyLoad() {
   const previous = []
   const epoch = state.navEpoch
   try {
-    const latest = await read(contract, 'get_latest', state.detail.case.key)
+    const registry = state.detail.evidence.coverage ? contract : deployed.legacy?.contract_address || contract
+    const latest = await read(registry, 'get_latest', state.detail.case.key)
     if (epoch === state.navEpoch) state.latestId = latest?.id || ''
     while (next && previous.length < 3) {
-      const report = await verifiedReport(contract, next)
+      const report = await verifiedById(contract, next)
       if (!report) break
       previous.push(report)
       next = report.previous

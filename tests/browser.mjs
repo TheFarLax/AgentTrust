@@ -90,5 +90,10 @@ test('injected wallet account and real finalized evidence', { timeout: 45000 }, 
   assert.ok(await page.getByRole('link', { name: 'Open associated report' }).isVisible())
   await page.getByRole('link', { name: 'Open associated report' }).click()
   await page.getByRole('button', { name: 'History', exact: true }).click()
-  await page.getByRole('link', { name: 'Open the latest revision' }).waitFor()
+  if (deployment.legacy) {
+    await page.getByRole('button', { name: 'Coverage', exact: true }).click()
+    await page.getByRole('heading', { name: 'Evidence coverage', exact: true }).waitFor()
+  } else {
+    await page.getByRole('link', { name: 'Open the latest revision' }).waitFor()
+  }
 })

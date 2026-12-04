@@ -44,3 +44,20 @@ AGENTTRUST_LIVE_TEST=1 npm test
 ~~~
 
 To exercise a new real assessment using a read-write test profile, use a dedicated funded testnet signer with `scripts/verify-mcp-live.mjs`. It registers the issue, pins the PR, submits through the MCP stdio process, polls actual finality and retrieves the finalized report. It returns the existing report for a duplicate case.
+
+## Install the distribution package
+
+Download [agenttrust-1.1.0.tgz](https://thefarlax.github.io/AgentTrust/agenttrust-1.1.0.tgz) or run `npm pack` from the source checkout. Configure your MCP client with this command and a local package path.
+
+~~~json
+{
+  "mcpServers": {
+    "agenttrust": {
+      "command": "npm",
+      "args": ["exec", "--yes", "--package", "/absolute/path/agenttrust-1.1.0.tgz", "--", "agenttrust-mcp"]
+    }
+  }
+}
+~~~
+
+Use `get_acceptance_feedback` with a finalized report ID to retrieve the unresolved criterion IDs, their original requirement text, and explicit evidence blockers. A new registration can report a difference from a prior locally captured issue digest. It cannot reconstruct edits that occurred before the first capture.

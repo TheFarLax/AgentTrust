@@ -34,6 +34,12 @@ export async function verifiedReport(address, id) {
   return data
 }
 
+export async function verifiedById(address, id) {
+  const report = await verifiedReport(address, id)
+  if (report || !deployment.legacy?.contract_address || address === deployment.legacy.contract_address) return report
+  return verifiedReport(deployment.legacy.contract_address, id)
+}
+
 export function provider() {
   if (!globalThis.ethereum?.request) throw new Error('An injected EIP-1193 wallet is required to write on Studionet.')
   return globalThis.ethereum

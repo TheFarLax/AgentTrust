@@ -2,10 +2,12 @@
 
 **Evidence-backed acceptance for software tasks.**
 
+See the [acceptance gate and GitHub Action guide](docs/ACCEPTANCE-GATE.md) and [changelog](CHANGELOG.md).
+
 AgentTrust binds a public GitHub issue to one pull request and its exact head commit. GenLayer validators independently retrieve GitHub evidence and evaluate whether the implementation satisfies the issue. Reviewers can inspect criterion findings, source citations, CI records, and amendments on a shareable public report.
 
-- [Open AgentTrust](https://agenttrust.speedykayak32.chatgpt.site)
-- [Studionet contract](https://explorer-studio.genlayer.com/address/0xF6B886FD3F3f8DFC70b68cdDdd8bb13dB4DD6BF9)
+- [Open AgentTrust](https://thefarlax.github.io/AgentTrust/)
+- [Studionet contract](https://explorer-studio.genlayer.com/address/0x279AB6066beB38f03B8804d1f177E50E98272aE8)
 - [Finalized receipts and source checksum](verification/studionet.json)
 - [Research and provenance](docs/RESEARCH.md) · [MCP guide](docs/MCP.md) · [Architecture and security](docs/ARCHITECTURE.md) · [Real-world validation](docs/VALIDATION.md) · [Portal submission](PORTAL.md)
 

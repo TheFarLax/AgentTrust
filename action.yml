@@ -1,0 +1,30 @@
+name: AgentTrust acceptance
+description: Publish a GenLayer-backed required status for an opted-in public pull request.
+inputs:
+  github-token:
+    description: Repository token with statuses write permission.
+    required: true
+  studionet-key:
+    description: Dedicated testnet signing key.
+    required: true
+  timeout-seconds:
+    description: Maximum time to wait for finality.
+    default: '240'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+    - name: Install the trusted action
+      shell: bash
+      run: npm ci --ignore-scripts --omit=dev --no-audit --no-fund
+      working-directory: ${{ github.action_path }}
+    - name: Check acceptance on Studionet
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      env:
+        AGENTTRUST_STATUS_TOKEN: ${{ inputs.github-token }}
+        AGENTTRUST_PRIVATE_KEY: ${{ inputs.studionet-key }}
+        AGENTTRUST_TIMEOUT: ${{ inputs.timeout-seconds }}
+      run: node scripts/acceptance-action.mjs

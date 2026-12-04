@@ -163,3 +163,35 @@ def test_exact_contradiction_and_scope_are_distinguished(env):
     sources(vm)
     judgment(vm, ("CONFLICT", "UNCLEAR"))
     assert load(c, c.assess(*ARGS))["verdict"] == "REJECTED"
+
+
+def test_green_ci_and_positive_model_cannot_accept_incomplete_capture(env):
+    vm, c = env
+    sources(vm, incomplete=True)
+    judgment(vm)
+    report = load(c, c.assess(*ARGS))
+    assert vm.run_validator()
+    assert report["approval"] == "WITHHELD"
+    assert report["verdict"] == "INSUFFICIENT_EVIDENCE"
+    assert "INCOMPLETE_CHANGED_SOURCE" in report["evidence"]["coverage"]["blockers"]
+
+
+def test_material_linked_specification_is_not_silently_discarded(env):
+    vm, c = env
+    body = BODY + "\n\nThe implementation must follow the specification in #82."
+    pin = sha256(json.dumps([TITLE, body], separators=(",", ":")).encode()).hexdigest()
+    sources(vm, body=body)
+    report = load(c, c.assess(*ARGS[:-1], pin))
+    assert report["approval"] == "WITHHELD"
+    assert report["evidence"]["coverage"]["gaps"] == ["issue #82 unavailable"]
+
+
+def test_test_changes_surface_signals_without_attributing_intent(env):
+    from importlib import import_module
+    _, _ = env
+    module = import_module("_contract_agent_trust")
+    assert module._signals({"path": ".github/workflows/ci.yml", "state": "modified"}, "") == ["CI_CONFIGURATION_CHANGED"]
+    patch = "-assert result == 21\n+@pytest.mark.skip"
+    flags = module._signals({"path": "tests/test_parser.py", "state": "modified"}, patch)
+    assert flags == ["TEST_SKIP_ADDED", "FEWER_ASSERTIONS_IN_DIFF"]
+    assert module._signals({"path": "src/parser.py", "state": "modified"}, "+return true;") == ["LITERAL_RETURN_ADDED"]

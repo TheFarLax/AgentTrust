@@ -1,22 +1,22 @@
 {
   "network": "Studionet",
   "chain_id": 61999,
-  "contract_address": "0xF6B886FD3F3f8DFC70b68cdDdd8bb13dB4DD6BF9",
+  "contract_address": "0x279AB6066beB38f03B8804d1f177E50E98272aE8",
   "deployment": {
     "action": "deploy",
     "label": "deploy",
-    "source_sha256": "71229e40c0feaab21b62fdf0f56fae9dd06297e0cd8666168f49458ec744a2de",
-    "signer": "0x15de27DFF7ADBf056857dB46B62cb11BbeE75AEE",
-    "transaction_hash": "0x4b42bbd36be0d8cca64b6df82139fddb8687b87d3fd0a7473f90ca7a9b97934a",
-    "tx_url": "https://explorer-studio.genlayer.com/tx/0x4b42bbd36be0d8cca64b6df82139fddb8687b87d3fd0a7473f90ca7a9b97934a",
+    "source_sha256": "b0b59b8563d4e034a8563aacfbf42f54c92600c59df81b5e7f755bc9901547a0",
+    "signer": "0xD0e44C48d22be454d3547Ef92be92c360949675C",
+    "transaction_hash": "0x5af7d095ff7998a5c1678d8e60ab0b754868328f8654b624cbd84c02bd9821aa",
+    "tx_url": "https://explorer-studio.genlayer.com/tx/0x5af7d095ff7998a5c1678d8e60ab0b754868328f8654b624cbd84c02bd9821aa",
     "status": "FINALIZED",
     "execution": "FINISHED_WITH_RETURN",
-    "contract_address": "0xF6B886FD3F3f8DFC70b68cdDdd8bb13dB4DD6BF9",
-    "explorer_url": "https://explorer-studio.genlayer.com/address/0xF6B886FD3F3f8DFC70b68cdDdd8bb13dB4DD6BF9",
-    "onchain_source_sha256": "71229e40c0feaab21b62fdf0f56fae9dd06297e0cd8666168f49458ec744a2de",
+    "contract_address": "0x279AB6066beB38f03B8804d1f177E50E98272aE8",
+    "explorer_url": "https://explorer-studio.genlayer.com/address/0x279AB6066beB38f03B8804d1f177E50E98272aE8",
+    "onchain_source_sha256": "b0b59b8563d4e034a8563aacfbf42f54c92600c59df81b5e7f755bc9901547a0",
     "config": {
       "max_blob": 12000,
-      "max_files": 10,
+      "max_files": 18,
       "max_revisions": 4,
       "schema": "agenttrust/1"
     }
@@ -24,58 +24,131 @@
   "receipts": [
     {
       "action": "assess",
-      "label": "ruff-docs",
-      "source_sha256": "71229e40c0feaab21b62fdf0f56fae9dd06297e0cd8666168f49458ec744a2de",
-      "signer": "0x261561DEc59Dfd815459f62b2cDb74DFE73A43a3",
-      "transaction_hash": "0x1768c222da3e16db02b00fd47d40772eca3f6f7a6d0ccee3a4722850984cb328",
-      "tx_url": "https://explorer-studio.genlayer.com/tx/0x1768c222da3e16db02b00fd47d40772eca3f6f7a6d0ccee3a4722850984cb328",
+      "label": "named-schema",
+      "transaction_hash": "0x03b420393d7db9c6150b21e12c94a8b0db41a4ef8c953813c979677c60a3b120",
+      "tx_url": "https://explorer-studio.genlayer.com/tx/0x03b420393d7db9c6150b21e12c94a8b0db41a4ef8c953813c979677c60a3b120",
       "status": "FINALIZED",
       "execution": "FINISHED_WITH_RETURN",
-      "report_id": "220aa03c25904ba37c05192d79953b0296860a7f898b74cdeeddae707d3ccd9a",
+      "report_id": "1a0855ebbbec7588c3963458c6e3fae28c256d60ac326bede141c520c0765ba7",
+      "case_key": "0e5a6b039357712245261e386337094c5305b1a7d4f9ce074414415f623c9287",
+      "revision": 1,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "approval": "WITHHELD"
+    },
+    {
+      "action": "assess",
+      "label": "ruff-docs",
+      "transaction_hash": "0x2eb7c9491c3c6bcb3b6f988d4d3b3228d72240aa7feb3b9e602fe43b03ef50d5",
+      "tx_url": "https://explorer-studio.genlayer.com/tx/0x2eb7c9491c3c6bcb3b6f988d4d3b3228d72240aa7feb3b9e602fe43b03ef50d5",
+      "status": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "report_id": "a002079e20c8a0b71056b5888d172162309606ea72546605d5c6488fc0e7acf2",
       "case_key": "8183b70213ecb3b75e53529aa1043f94bca4d656a8ab4e35a503cac741acffd6",
-      "verdict": "PARTIALLY_ACCEPTED",
-      "revision": 1
+      "revision": 1,
+      "verdict": "ACCEPTED",
+      "approval": "CLEAR"
     },
     {
       "action": "assess",
       "label": "unlinked",
-      "source_sha256": "71229e40c0feaab21b62fdf0f56fae9dd06297e0cd8666168f49458ec744a2de",
-      "signer": "0x63B9370776B4a6C48654bBD5858Eb9f9ae434Dd4",
-      "transaction_hash": "0x7cc79988d16c40ae6b9f494e0aec76d9da406f4bbabffe027e6684a0911fc05f",
-      "tx_url": "https://explorer-studio.genlayer.com/tx/0x7cc79988d16c40ae6b9f494e0aec76d9da406f4bbabffe027e6684a0911fc05f",
+      "transaction_hash": "0x2bd0ad6bf9142ca9587054a7d0d1455380c68cab902bf997ef752153be2cfc28",
+      "tx_url": "https://explorer-studio.genlayer.com/tx/0x2bd0ad6bf9142ca9587054a7d0d1455380c68cab902bf997ef752153be2cfc28",
       "status": "FINALIZED",
       "execution": "FINISHED_WITH_RETURN",
-      "report_id": "be6ad7f469c069e70eeeb3d886a9fe9f533418ac86a90f13c70b57abad6e8a76",
+      "report_id": "e44e387fde80aadc7970e82ffe92d9ebb4813c21eca4838e5baae716bcaf3788",
       "case_key": "aa866fff5b5bdf71abd16deef85cc7e09d378ee521ad5cf5a0d68124cd3a9814",
+      "revision": 1,
       "verdict": "INSUFFICIENT_EVIDENCE",
-      "revision": 1
-    },
-    {
-      "action": "challenge",
-      "label": "ruff-counter",
-      "source_sha256": "71229e40c0feaab21b62fdf0f56fae9dd06297e0cd8666168f49458ec744a2de",
-      "signer": "0x07e825c1a1c296E10865f868A2cc36A3229Db77b",
-      "transaction_hash": "0x7bd845161931d35da6ac1c27c830e68d943cb23f113b415bb2b58872e00dd983",
-      "tx_url": "https://explorer-studio.genlayer.com/tx/0x7bd845161931d35da6ac1c27c830e68d943cb23f113b415bb2b58872e00dd983",
-      "status": "FINALIZED",
-      "execution": "FINISHED_WITH_RETURN",
-      "report_id": "34e72a8b8cdf94ddb047fb30ddfe16414c8c44060a48650d395b94074d717069",
-      "case_key": "8183b70213ecb3b75e53529aa1043f94bca4d656a8ab4e35a503cac741acffd6",
-      "verdict": "ACCEPTED",
-      "revision": 2
-    },
+      "approval": "WITHHELD"
+    }
+  ],
+  "attempts": [
     {
       "action": "assess",
-      "label": "mcp-unlinked",
-      "transaction_hash": "0xe6e95810fa4ce667cff0526e70bdaba5376619c2c984bed63346f66c640ed9fc",
-      "tx_url": "https://explorer-studio.genlayer.com/tx/0xe6e95810fa4ce667cff0526e70bdaba5376619c2c984bed63346f66c640ed9fc",
+      "label": "resource-title",
+      "transaction_hash": "0x5a86e5eb03b4d3877da8e18d698cc6d805d6919046e93fa5d1f710b6f296cc67",
+      "tx_url": "https://explorer-studio.genlayer.com/tx/0x5a86e5eb03b4d3877da8e18d698cc6d805d6919046e93fa5d1f710b6f296cc67",
+      "status": "UNDETERMINED",
+      "execution": "FINISHED_WITH_RETURN"
+    }
+  ],
+  "legacy": {
+    "contract_address": "0xF6B886FD3F3f8DFC70b68cdDdd8bb13dB4DD6BF9",
+    "receipts": [
+      {
+        "action": "assess",
+        "label": "ruff-docs",
+        "source_sha256": "71229e40c0feaab21b62fdf0f56fae9dd06297e0cd8666168f49458ec744a2de",
+        "signer": "0x261561DEc59Dfd815459f62b2cDb74DFE73A43a3",
+        "transaction_hash": "0x1768c222da3e16db02b00fd47d40772eca3f6f7a6d0ccee3a4722850984cb328",
+        "tx_url": "https://explorer-studio.genlayer.com/tx/0x1768c222da3e16db02b00fd47d40772eca3f6f7a6d0ccee3a4722850984cb328",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "report_id": "220aa03c25904ba37c05192d79953b0296860a7f898b74cdeeddae707d3ccd9a",
+        "case_key": "8183b70213ecb3b75e53529aa1043f94bca4d656a8ab4e35a503cac741acffd6",
+        "verdict": "PARTIALLY_ACCEPTED",
+        "revision": 1
+      },
+      {
+        "action": "assess",
+        "label": "unlinked",
+        "source_sha256": "71229e40c0feaab21b62fdf0f56fae9dd06297e0cd8666168f49458ec744a2de",
+        "signer": "0x63B9370776B4a6C48654bBD5858Eb9f9ae434Dd4",
+        "transaction_hash": "0x7cc79988d16c40ae6b9f494e0aec76d9da406f4bbabffe027e6684a0911fc05f",
+        "tx_url": "https://explorer-studio.genlayer.com/tx/0x7cc79988d16c40ae6b9f494e0aec76d9da406f4bbabffe027e6684a0911fc05f",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "report_id": "be6ad7f469c069e70eeeb3d886a9fe9f533418ac86a90f13c70b57abad6e8a76",
+        "case_key": "aa866fff5b5bdf71abd16deef85cc7e09d378ee521ad5cf5a0d68124cd3a9814",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "revision": 1
+      },
+      {
+        "action": "challenge",
+        "label": "ruff-counter",
+        "source_sha256": "71229e40c0feaab21b62fdf0f56fae9dd06297e0cd8666168f49458ec744a2de",
+        "signer": "0x07e825c1a1c296E10865f868A2cc36A3229Db77b",
+        "transaction_hash": "0x7bd845161931d35da6ac1c27c830e68d943cb23f113b415bb2b58872e00dd983",
+        "tx_url": "https://explorer-studio.genlayer.com/tx/0x7bd845161931d35da6ac1c27c830e68d943cb23f113b415bb2b58872e00dd983",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "report_id": "34e72a8b8cdf94ddb047fb30ddfe16414c8c44060a48650d395b94074d717069",
+        "case_key": "8183b70213ecb3b75e53529aa1043f94bca4d656a8ab4e35a503cac741acffd6",
+        "verdict": "ACCEPTED",
+        "revision": 2
+      },
+      {
+        "action": "assess",
+        "label": "mcp-unlinked",
+        "transaction_hash": "0xe6e95810fa4ce667cff0526e70bdaba5376619c2c984bed63346f66c640ed9fc",
+        "tx_url": "https://explorer-studio.genlayer.com/tx/0xe6e95810fa4ce667cff0526e70bdaba5376619c2c984bed63346f66c640ed9fc",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "case_key": "e236e78bda7749d2ab1f29c5b56850f193bc52b56025921c57c4b90ba795da28",
+        "report_id": "53d674ce0242758a85f62b4a5183b59d3cebe5b49b7bca6173415a38d8f5eced",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "revision": 1,
+        "transport": "MCP stdio"
+      }
+    ],
+    "deployment": {
+      "action": "deploy",
+      "label": "deploy",
+      "source_sha256": "71229e40c0feaab21b62fdf0f56fae9dd06297e0cd8666168f49458ec744a2de",
+      "signer": "0x15de27DFF7ADBf056857dB46B62cb11BbeE75AEE",
+      "transaction_hash": "0x4b42bbd36be0d8cca64b6df82139fddb8687b87d3fd0a7473f90ca7a9b97934a",
+      "tx_url": "https://explorer-studio.genlayer.com/tx/0x4b42bbd36be0d8cca64b6df82139fddb8687b87d3fd0a7473f90ca7a9b97934a",
       "status": "FINALIZED",
       "execution": "FINISHED_WITH_RETURN",
-      "case_key": "e236e78bda7749d2ab1f29c5b56850f193bc52b56025921c57c4b90ba795da28",
-      "report_id": "53d674ce0242758a85f62b4a5183b59d3cebe5b49b7bca6173415a38d8f5eced",
-      "verdict": "INSUFFICIENT_EVIDENCE",
-      "revision": 1,
-      "transport": "MCP stdio"
+      "contract_address": "0xF6B886FD3F3f8DFC70b68cdDdd8bb13dB4DD6BF9",
+      "explorer_url": "https://explorer-studio.genlayer.com/address/0xF6B886FD3F3f8DFC70b68cdDdd8bb13dB4DD6BF9",
+      "onchain_source_sha256": "71229e40c0feaab21b62fdf0f56fae9dd06297e0cd8666168f49458ec744a2de",
+      "config": {
+        "max_blob": 12000,
+        "max_files": 10,
+        "max_revisions": 4,
+        "schema": "agenttrust/1"
+      }
     }
-  ]
+  }
 }

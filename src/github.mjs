@@ -65,6 +65,31 @@ export async function importTask(issueURL, fetcher = fetch) {
   return { ...ref, title: issue.title, body, digest: await digest([issue.title, body]), updated: issue.updated_at }
 }
 
+export async function discoverPrimaryIssue(repository, number, fetcher = fetch) {
+  if (!REPO.test(repository) || !Number.isInteger(number) || number < 1 || number > 4294967295) {
+    throw new Error('A public repository and pull request number are required.')
+  }
+  const pr = await github(repository, '/pulls/' + number, fetcher)
+  if (pr.base?.repo?.full_name?.toLowerCase() !== repository || pr.base.repo.private || pr.number !== number ||
+      !COMMIT.test(pr.head?.sha)) throw new Error('GitHub did not confirm the public candidate and head.')
+  const tickets = [...new Set((pr.body || '').match(/\b[1-9][0-9]{0,9}\b/g) || [])]
+    .map(Number).filter(ticket => ticket <= 4294967295 && explicitLink(pr.body || '', repository, ticket))
+  if (tickets.length !== 1) throw new Error('A unique same-repository closing issue is required for an automated check.')
+  return { issueURL: 'https://github.com/' + repository + '/issues/' + tickets[0],
+    prURL: 'https://github.com/' + repository + '/pull/' + number, head: pr.head.sha }
+}
+
+async function previewFiles(repository, number, fetcher) {
+  const seen = new Map()
+  for (let page = 1; page <= 3; page++) {
+    const files = await github(repository, '/pulls/' + number + '/files?per_page=30&page=' + page, fetcher)
+    if (!Array.isArray(files) || files.length > 30) throw new Error('GitHub returned an invalid file page.')
+    for (const file of files) seen.set(file.filename, file)
+    if (files.length < 30) break
+  }
+  return [...seen.values()]
+}
+
 export async function prepare(issueURL, prURL, fetcher = fetch) {
   const requested = githubRef(prURL, 'pull')
   const taskRef = githubRef(issueURL, 'issues')
@@ -78,7 +103,7 @@ export async function prepare(issueURL, prURL, fetcher = fetch) {
   if (!COMMIT.test(head) || !COMMIT.test(base) || pr.base?.repo?.full_name.toLowerCase() !== requested.repo ||
     pr.number !== requested.number) throw new Error('GitHub did not return the expected pull request and immutable commits.')
   const [files, evidence] = await Promise.all([
-    github(requested.repo, '/pulls/' + requested.number + '/files?per_page=10', fetcher),
+    previewFiles(requested.repo, requested.number, fetcher),
     github(requested.repo, '/actions/runs?per_page=5&head_sha=' + head, fetcher)
       .then(data => {
         const runs = data.workflow_runs.filter(run => run.head_sha === head && run.status === 'completed' && run.conclusion)
@@ -91,8 +116,9 @@ export async function prepare(issueURL, prURL, fetcher = fetch) {
     task, pull: { ...requested, title: pr.title, base, head, state: pr.merged ? 'merged' : pr.state,
       author: pr.user.login, authorType: pr.user.type, created: pr.created_at, changed: pr.changed_files },
     linked: explicitLink(pr.body || '', task.repo, task.number), args, key: await digest(args), evidence,
-    files: files.map(file => ({ path: file.filename, blob: file.sha, patch: (file.patch || '').slice(0, 4800),
-      state: file.status, additions: file.additions, deletions: file.deletions })),
+    previewCount: files.length,
+    files: files.slice(0, 18).map(file => ({ path: file.filename, blob: file.sha, patch: (file.patch || '').slice(0, 6000),
+      state: file.status, additions: file.additions, deletions: file.deletions, truncated: !file.patch || file.patch.length > 6000 })),
   }
 }
 
