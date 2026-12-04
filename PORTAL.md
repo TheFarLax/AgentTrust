@@ -1,46 +1,27 @@
 # AgentTrust · GenLayer Portal submission
 
-## Submission fields
+**Title** AgentTrust — Evidence-backed acceptance for AI coding tasks
 
-| Field | Value |
-| --- | --- |
-| Contribution type | Builder → Projects → Project |
-| Project name | AgentTrust |
-| Title | AgentTrust — Evidence-backed acceptance for AI coding tasks |
-| Category | Developer tooling and AI agent accountability |
-| One-liner | Turn a public GitHub issue, a pinned PR commit, and exact-head CI into an inspectable acceptance report on GenLayer. |
-| Website | [AgentTrust](https://agenttrust.speedykayak32.chatgpt.site) |
-| GitHub | [TheFarLax/AgentTrust](https://github.com/TheFarLax/AgentTrust) |
-| Application source commit | [`64b58ee`](https://github.com/TheFarLax/AgentTrust/commit/64b58ee17bb2de60bb4374227cf6b674714f0fd3) |
-| Logo | [AgentTrust logo PNG](https://raw.githubusercontent.com/TheFarLax/AgentTrust/main/public/mark.png) |
-| GenLayer network | Studionet, chain ID 61999 |
-| Intelligent Contract | [`0xF6B886FD3F3f8DFC70b68cdDdd8bb13dB4DD6BF9`](https://explorer-studio.genlayer.com/address/0xF6B886FD3F3f8DFC70b68cdDdd8bb13dB4DD6BF9) |
-| Deployment | [Finalized deployment transaction](https://explorer-studio.genlayer.com/tx/0x4b42bbd36be0d8cca64b6df82139fddb8687b87d3fd0a7473f90ca7a9b97934a) |
-| Source | [Intelligent Contract](https://github.com/TheFarLax/AgentTrust/blob/64b58ee17bb2de60bb4374227cf6b674714f0fd3/contracts/agent_trust.py) · [Source ZIP](https://agenttrust.speedykayak32.chatgpt.site/AgentTrust.zip) · [Verification manifest](https://github.com/TheFarLax/AgentTrust/blob/64b58ee17bb2de60bb4374227cf6b674714f0fd3/verification/studionet.json) |
+**Category** Developer tooling and coding-agent accountability
+
+**One-liner** Pin a public issue and exact commit, then withhold acceptance when critical source, requirements or test evidence is missing.
 
 ## Description
 
-AI coding agents can open a pull request and report completion while task requirements remain unverified. AgentTrust lets maintainers and independent reviewers pin the original GitHub issue to an exact PR head. It captures code changes and public GitHub Actions evidence for the same commit and publishes criterion-level findings with source citations.
+AgentTrust helps maintainers determine whether a coding task is ready to accept. It retrieves original GitHub task text and material linked issues, independently verifies the pinned change inventory, checks exact-head CI, and surfaces overlooked requirements, truncated source and changed test safeguards. GenLayer validators audit whether criterion findings are supported by the cited evidence. A deterministic gate can withhold acceptance even when CI is green or an agent reports success.
 
-The GenLayer Intelligent Contract checks issue and commit identity and commits a digest of the retrieved evidence. Validators independently retrieve the public sources and assess whether the proposed findings follow from the cited changes. Green CI is recorded as evidence of the checks that ran. Requirement coverage is judged against the original issue and the inspected source. A challenge can add a verified changed-file blob, triggering reassessment while the previous report remains accessible.
+The public app provides shareable assessments and coverage detail. The local MCP package returns actionable gaps. The optional GitHub Action writes an exact-head commit status that maintainers can require with branch protection. No paid GitHub access is required to inspect public cases.
 
-The web workspace supports wallet submission, shareable reports, code and CI inspection, evidence export, and a watchlist. A local stdio MCP server supports the same workflow for compatible clients. Public GitHub data is enough to use the core product.
+## Live evidence
 
-## Finalized evidence
+- **Withheld despite green CI.** The real MCP TypeScript SDK PR #3081 and linked issue #3032 reached an **Insufficient Evidence** verdict. The complete requirement exceeds the bounded section capture. Validators did not turn successful checks or the visible changes into acceptance. This assessment does not allege that the merged contribution was defective. [Issue](https://github.com/modelcontextprotocol/typescript-sdk/issues/3032) · [PR](https://github.com/modelcontextprotocol/typescript-sdk/pull/3081) · [Finalized report](https://thefarlax.github.io/AgentTrust/#assessment/1a0855ebbbec7588c3963458c6e3fae28c256d60ac326bede141c520c0765ba7) · [Explorer](https://explorer-studio.genlayer.com/tx/0x03b420393d7db9c6150b21e12c94a8b0db41a4ef8c953813c979677c60a3b120)
+- **Evidence-supported acceptance.** The independent validators accepted Ruff's documented hashability change. [Finalized report](https://thefarlax.github.io/AgentTrust/#assessment/a002079e20c8a0b71056b5888d172162309606ea72546605d5c6488fc0e7acf2) · [Explorer](https://explorer-studio.genlayer.com/tx/0x2eb7c9491c3c6bcb3b6f988d4d3b3228d72240aa7feb3b9e602fe43b03ef50d5)
+- **Unrelated candidate control.** A deliberate real issue/PR mismatch returned **Insufficient Evidence**. [Explorer](https://explorer-studio.genlayer.com/tx/0x2bd0ad6bf9142ca9587054a7d0d1455380c68cab902bf997ef752153be2cfc28)
 
-| Case | Finding | On-chain evidence |
-| --- | --- | --- |
-| Ruff hashability documentation | Partially accepted after inspecting the pinned diff. Public exact-head CI was green. | [Report](https://agenttrust.speedykayak32.chatgpt.site/#assessment/220aa03c25904ba37c05192d79953b0296860a7f898b74cdeeddae707d3ccd9a) · [Transaction](https://explorer-studio.genlayer.com/tx/0x1768c222da3e16db02b00fd47d40772eca3f6f7a6d0ccee3a4722850984cb328) |
-| Ruff counter-evidence | Accepted after validators inspected the full changed file at the same commit. Revision 1 remains accessible. | [Revised report](https://agenttrust.speedykayak32.chatgpt.site/#assessment/34e72a8b8cdf94ddb047fb30ddfe16414c8c44060a48650d395b94074d717069) · [Challenge transaction](https://explorer-studio.genlayer.com/tx/0x7bd845161931d35da6ac1c27c830e68d943cb23f113b415bb2b58872e00dd983) |
-| MCP end-to-end control | The official MCP SDK client submitted an intentionally unrelated pair of real GitHub records, tracked finality and fetched the Insufficient Evidence report. | [Report](https://agenttrust.speedykayak32.chatgpt.site/#assessment/53d674ce0242758a85f62b4a5183b59d3cebe5b49b7bca6173415a38d8f5eced) · [Transaction](https://explorer-studio.genlayer.com/tx/0xe6e95810fa4ce667cff0526e70bdaba5376619c2c984bed63346f66c640ed9fc) |
+Open **Coverage** on a report to inspect blockers, the original task references, changed-file inventory, and unverified PR claims. The public application uses GenLayer Studionet, chain 61999. Two live outcomes do not establish general AI detection accuracy or adoption.
 
-## How to review
+## Links
 
-1. Open the public web app and select **Assessments**. A wallet is needed only for writes.
-2. Open the Ruff revision 2 report above. Inspect **Requirements**, **Source diff**, and **CI evidence**. Open **History** to retrieve the original verdict.
-3. Choose **Download evidence JSON** to inspect the recorded digest, issue references, and citations. The app verifies the digest against finalized contract state.
-4. For local reproduction, clone the repo, run `npm ci` and `npm run dev`. Run `node --use-env-proxy scripts/verify-live.mjs` with Node.js 24 to recheck deployed source and finalized receipts. [MCP guide](https://github.com/TheFarLax/AgentTrust/blob/main/docs/MCP.md)
-
-## Scope and validation
-
-The review covers bounded public evidence for an issue and candidate from the same repo. Passing CI cannot establish completeness, runtime security, or production readiness. Two linked live attempts remained undetermined. Four application transactions finalized, and the official MCP client completed a live submit-and-read flow. The release passed 25 contract, Node/MCP, and browser automated tests. [Validation and limitations](https://agenttrust.speedykayak32.chatgpt.site/VALIDATION.md) · [Architecture](https://github.com/TheFarLax/AgentTrust/blob/main/docs/ARCHITECTURE.md)
+- [GitHub Pages](https://thefarlax.github.io/AgentTrust/) · [GitHub repository](https://github.com/TheFarLax/AgentTrust) · [Logo](https://thefarlax.github.io/AgentTrust/mark.png)
+- [Studionet contract](https://explorer-studio.genlayer.com/address/0x279AB6066beB38f03B8804d1f177E50E98272aE8) · [Finalized deployment](https://explorer-studio.genlayer.com/tx/0x5af7d095ff7998a5c1678d8e60ab0b754868328f8654b624cbd84c02bd9821aa)
+- [GitHub Action and adoption guide](https://github.com/TheFarLax/AgentTrust/blob/main/docs/ACCEPTANCE-GATE.md) · [MCP installation](https://thefarlax.github.io/AgentTrust/MCP.md) · [Finalized evidence manifest](https://github.com/TheFarLax/AgentTrust/blob/main/verification/studionet.json)
